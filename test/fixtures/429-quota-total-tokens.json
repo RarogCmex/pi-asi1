@@ -1,0 +1,1 @@
+{"error":{"message":"rate limit exceeded","type":"rate_limit_error","param":null,"code":"rate_limit_exceeded","status":429,"data":{"axis":"total_tokens","window":"day","model":"asi1","user_id":"00000000-0000-4000-8000-000000000001","limit":100000000,"current":100081015,"resets_at":"2026-11-27T00:00:00Z"}}}
