@@ -1,0 +1,19 @@
+# API keys — NEVER commit. secret.env holds the live ASI:One keys.
+secret.env
+*.env
+
+# Machine-specific symlinks into the global pi install (see tsconfig.json header)
+node_modules/
+
+# Scratch probes run during the build
+scratch-*.mts
+scratch-*.mjs
+
+# Local live-harness output (the canonical ledger lives in
+# ../../research/providers/asi1/raw/build-ledger.json)
+live/*.jsonl
+live/*.log
+
+# Editor/OS noise
+.DS_Store
+*.log

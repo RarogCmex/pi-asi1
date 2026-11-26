@@ -1,0 +1,40 @@
+{
+  "name": "pi-asi1",
+  "version": "0.1.0",
+  "description": "ASI:One (Fetch.ai, api.asi1.ai) provider for pi — asi1 / asi1-ultra / asi1-mini catalog, reasoning_effort thinking control, /login, live /v1/models overlay, readable auth/quota/overflow error paths.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-coding-agent",
+    "asi1",
+    "asi-one",
+    "fetch-ai",
+    "openai-compat"
+  ],
+  "scripts": {
+    "test": "node --test --import ./test/no-network.ts 'test/*.test.ts'",
+    "typecheck": "tsc -p tsconfig.json",
+    "readme-table": "node scripts/gen-readme.mjs",
+    "check": "npm run typecheck && node scripts/gen-readme.mjs --check && npm test",
+    "live": "node live/check.ts"
+  },
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    }
+  }
+}
