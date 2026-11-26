@@ -141,10 +141,24 @@ npm run live                    # explicit live harness (see below)
   `npm test` **89/89 pass** (wire-format via pi's real adapter, catalog
   invariants vs the recorded listing, no-network guard, fake-pi entry wiring,
   error chain vs pi's real classifiers with recorded bodies).
-- 2026-11-27 — `npm run live` (build-phase envelope): free checks A–D + G and
-  two bounded generations (max_tokens ≤ 8, asi1-mini) E/F; per-call ledger
-  appended to `research/providers/asi1/raw/build-ledger.json` (keys as
-  sha256/12). See the ledger for the exact spend of the run.
+- 2026-11-27 — `npm run live` (build-phase envelope): **8/8 PASS** — free
+  checks A (listing = catalog ids), A2 (no/fake key → 401), B (`/v1/usage`),
+  C (unknown field → 400 `unknown_parameter`), D (impossible id → 404), G
+  (401 through the real adapter → readable, non-retryable rewrite), plus two
+  bounded generations on asi1-mini with max_tokens ≤ 8: E (parts-array turn,
+  thinking off → 200, usage input 284 / output 2 / reasoning 0, wire keys
+  `model,messages,stream,stream_options,max_tokens` — the strict validator
+  accepted pi's body, $0.00005202 derived) and F (reasoning high → 200,
+  reasoning_tokens 136, $0.00011196 derived). Bounded spend of the run:
+  **$0.00016398 across 2 accepted calls**; per-call ledger appended to
+  `research/providers/asi1/raw/build-ledger.json` (keys as sha256/12).
+- 2026-11-27 — real-pi pass (free half + one bounded smoke, isolated HOME):
+  `pi -e index.ts --list-models` shows `asi1` 300K/32.8K, `asi1-mini` 160K,
+  `asi1-ultra` 800K (thinking yes, images yes); `pi -p` with a dead key prints
+  the **rewritten** readable 401 on stdout (print-mode path intact — no
+  turn_end entry in print mode); `pi -p --thinking off --model asi1/asi1-mini`
+  with KEY1 answered `OK` (ledgered as check H, usage not captured in print
+  mode, none invented).
 
 ## What is NOT verified (do not read as verified)
 
