@@ -1,13 +1,20 @@
 {
-  "name": "pi-asi1",
+  "name": "@rarogcmex/pi-asi1",
   "version": "0.1.0",
   "description": "ASI:One (Fetch.ai, api.asi1.ai) provider for pi — asi1 / asi1-ultra / asi1-mini catalog, reasoning_effort thinking control, /login, live /v1/models overlay, readable auth/quota/overflow error paths.",
   "type": "module",
-  "private": true,
   "license": "MIT",
   "engines": {
-    "node": ">=22.6"
+    "node": ">=22.19.0"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RarogCmex/pi-asi1.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RarogCmex/pi-asi1/issues"
+  },
+  "homepage": "https://github.com/RarogCmex/pi-asi1#readme",
   "keywords": [
     "pi-package",
     "pi",
@@ -36,5 +43,8 @@
     "@earendil-works/pi-coding-agent": {
       "optional": true
     }
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

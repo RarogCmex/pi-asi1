@@ -125,7 +125,7 @@ increment, not part of this set.
 ```bash
 node scripts/link-pi.mjs        # once: symlink the installed pi's packages (gitignored)
 npm run check                   # typecheck + README-table drift check + offline suite (89 tests)
-pi install /path/to/pi-asi1     # or: pi -e /path/to/pi-asi1/index.ts
+pi install git:github.com/RarogCmex/pi-asi1@main     # or: pi -e ./index.ts
 pi --list-models                # asi1/asi1-mini, asi1-ultra after auth
 ASI1_API_KEY=... pi -p "hi"     # or /login asi1 in the TUI
 npm run live                    # explicit live harness (see below)

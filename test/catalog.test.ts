@@ -127,7 +127,10 @@ describe("packaging manifest guard", () => {
   test("pi.extensions is exactly the entry file and no pi-internal deps crept in", () => {
     const pkg = JSON.parse(readFileSync(join(here, "..", "package.json"), "utf8"));
     assert.deepEqual(pkg.pi.extensions, ["./index.ts"]);
-    assert.equal(pkg.private, true);
+    // Publication contract: the manifest must be publishable — no `private: true`
+    // fence and a public access config. (Asi1 was private during the build.)
+    assert.equal(pkg.private, undefined);
+    assert.equal(pkg.publishConfig?.access, "public");
     const deps = { ...pkg.dependencies, ...pkg.devDependencies, ...pkg.peerDependencies };
     assert.ok(!("pi-tui" in deps) && !("typebox" in deps) && !("@earendil-works/pi-ai" in deps));
     assert.equal(pkg.scripts.test.includes("--import ./test/no-network.ts"), true);
