@@ -1,6 +1,6 @@
 {
   "name": "@rarogcmex/pi-asi1",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ASI:One (Fetch.ai, api.asi1.ai) provider for pi — asi1 / asi1-ultra / asi1-mini catalog, reasoning_effort thinking control, /login, live /v1/models overlay, readable auth/quota/overflow error paths.",
   "type": "module",
   "license": "MIT",
